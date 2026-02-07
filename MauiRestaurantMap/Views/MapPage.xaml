@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:maps="clr-namespace:Microsoft.Maui.Controls.Maps;assembly=Microsoft.Maui.Controls.Maps"
+             xmlns:sensors="clr-namespace:Microsoft.Maui.Devices.Sensors;assembly=Microsoft.Maui.Essentials"
+             xmlns:vm="clr-namespace:MauiRestaurantMap.ViewModels"
+             x:Class="MauiRestaurantMap.Views.MapPage"
+             x:DataType="vm:MapViewModel"
+             Title="Maui Eats"
+             Shell.NavBarIsVisible="True">
+
+    <Grid>
+        <!-- Google Map centered on Maui -->
+        <maps:Map x:Name="RestaurantMap"
+                  IsShowingUser="True"
+                  MapType="Street">
+            <maps:Map.MapElements>
+            </maps:Map.MapElements>
+        </maps:Map>
+
+        <!-- Floating search/info bar -->
+        <Frame Margin="16,16,16,0"
+               Padding="12,8"
+               CornerRadius="24"
+               BackgroundColor="{StaticResource White}"
+               BorderColor="Transparent"
+               HasShadow="True"
+               VerticalOptions="Start"
+               HorizontalOptions="Fill">
+            <Label Text="🍽 Locally Owned Maui Restaurants"
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center"
+                   TextColor="{StaticResource Primary}" />
+        </Frame>
+
+        <!-- Bottom restaurant list overlay -->
+        <Frame Margin="0"
+               Padding="0"
+               CornerRadius="24"
+               BackgroundColor="{StaticResource White}"
+               BorderColor="Transparent"
+               HasShadow="True"
+               VerticalOptions="End"
+               HeightRequest="180"
+               HorizontalOptions="Fill">
+            <CollectionView ItemsSource="{Binding Restaurants}"
+                            ItemsLayout="HorizontalList"
+                            Margin="8,12">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="x:Object">
+                        <Frame Padding="12"
+                               Margin="6"
+                               CornerRadius="16"
+                               BackgroundColor="{StaticResource Surface}"
+                               BorderColor="{StaticResource LightGray}"
+                               HasShadow="False"
+                               WidthRequest="200">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MapViewModel}}, Path=NavigateToDetailCommand}"
+                                                      CommandParameter="{Binding}" />
+                            </Frame.GestureRecognizers>
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="{Binding Name}"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource TextPrimary}"
+                                       LineBreakMode="TailTruncation"
+                                       MaxLines="1" />
+                                <Label Text="{Binding Cuisine}"
+                                       FontSize="12"
+                                       TextColor="{StaticResource TextSecondary}" />
+                                <Label Text="{Binding PriceRange}"
+                                       FontSize="12"
+                                       TextColor="{StaticResource Accent}" />
+                                <Label Text="{Binding Address}"
+                                       FontSize="10"
+                                       TextColor="{StaticResource TextSecondary}"
+                                       LineBreakMode="TailTruncation"
+                                       MaxLines="2" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Frame>
+    </Grid>
+
+</ContentPage>
