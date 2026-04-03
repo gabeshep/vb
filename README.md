@@ -1,20 +1,66 @@
 # Maui Eats - Locally Owned Restaurant Map
 
-A .NET MAUI mobile app that displays locally owned restaurants on the island of Maui, Hawaii on a Google Map. Tap a restaurant pin to view its profile with food photos, menu links, and contact info.
+A React web app that displays locally owned restaurants on the island of Maui on Google Maps. Works in any browser (including iOS Safari) and can be wrapped as a native iOS/Android app with Capacitor.
 
 ## Features
 
 - **Interactive Google Map** centered on Maui with restaurant pins
-- **Restaurant Profiles** with descriptions, hours, and contact details
-- **Swipeable Image Carousel** showcasing food from each restaurant
-- **View Menu** button that opens the restaurant's menu in a browser
-- **Get Directions** integration with native maps
-- **Call Restaurant** with one tap
-- Horizontal scrollable restaurant list overlay on the map
+- **Restaurant profiles** with swipeable food image carousel
+- **View Menu** button opens the restaurant's menu
+- **Get Directions** links to Google Maps navigation
+- **Call** and **Visit Website** actions
+- **Responsive** mobile-first design optimized for iOS Safari
+- **PWA** support — add to home screen for app-like experience
+- **Capacitor** ready — wrap as a native iOS/Android app
+
+## Quick Start
+
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Add your Google Maps API key
+cp .env.example .env
+# Edit .env and add your key
+
+# 3. Run the dev server
+npm run dev
+
+# 4. Open http://localhost:3000 in your browser
+```
+
+## Google Maps API Key
+
+1. Go to [Google Cloud Console](https://console.cloud.google.com/)
+2. Create a project and enable **Maps JavaScript API**
+3. Create an API key under **Credentials**
+4. Add it to your `.env` file:
+   ```
+   VITE_GOOGLE_MAPS_API_KEY=AIzaSy...
+   ```
+
+> The app works without an API key too — it falls back to a scrollable restaurant list.
+
+## Build for Production
+
+```bash
+npm run build    # outputs to dist/
+npm run preview  # preview the production build
+```
+
+## Wrap as Native App (iOS / Android)
+
+```bash
+npm install @capacitor/core @capacitor/cli
+npx cap init
+npm run build
+npx cap add ios      # or: npx cap add android
+npx cap open ios     # opens in Xcode
+```
 
 ## Restaurants Included
 
-12 locally owned Maui restaurants across the island:
+12 locally owned Maui restaurants:
 
 | Restaurant | Location | Cuisine |
 |---|---|---|
@@ -31,80 +77,10 @@ A .NET MAUI mobile app that displays locally owned restaurants on the island of 
 | Kula Bistro | Kula | Italian-Hawaiian |
 | Da Kitchen | Kahului | Hawaiian Plate Lunch |
 
-## Prerequisites
+## Tech Stack
 
-- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
-- [Visual Studio 2022](https://visualstudio.microsoft.com/) with the .NET MAUI workload, **or** the `maui` workload via CLI:
-  ```
-  dotnet workload install maui
-  ```
-- A Google Maps API key (for Android)
-
-## Setup
-
-### 1. Clone the repository
-
-```bash
-git clone <repo-url>
-cd vb
-```
-
-### 2. Add your Google Maps API key
-
-**Android:** Edit `MauiRestaurantMap/Platforms/Android/AndroidManifest.xml` and replace:
-```xml
-android:value="YOUR_GOOGLE_MAPS_API_KEY"
-```
-with your actual Google Maps API key.
-
-**iOS:** Google Maps on iOS via .NET MAUI uses Apple Maps by default. If you want Google Maps on iOS, you'll need the `Xamarin.GooglePlayServices.Maps` NuGet package and additional configuration.
-
-### 3. Build and run
-
-```bash
-# Android
-dotnet build -t:Run -f net8.0-android
-
-# iOS (macOS only)
-dotnet build -t:Run -f net8.0-ios
-```
-
-Or open `MauiRestaurantMap.sln` in Visual Studio and press F5.
-
-## Project Structure
-
-```
-MauiRestaurantMap/
-├── Models/
-│   └── Restaurant.cs          # Restaurant and FoodImage data models
-├── Services/
-│   └── RestaurantService.cs   # Restaurant data (seed data for 12 restaurants)
-├── ViewModels/
-│   ├── MapViewModel.cs        # Map page logic and navigation
-│   └── RestaurantDetailViewModel.cs  # Detail page logic, menu/directions
-├── Views/
-│   ├── MapPage.xaml/cs        # Google Map with pins and list overlay
-│   └── RestaurantDetailPage.xaml/cs  # Restaurant profile with carousel
-├── Platforms/
-│   ├── Android/               # Android-specific config
-│   └── iOS/                   # iOS-specific config
-└── Resources/
-    ├── Styles/                # Colors and global styles
-    ├── AppIcon/               # App icon SVGs
-    └── Splash/                # Splash screen SVG
-```
-
-## Architecture
-
-- **MVVM Pattern** using CommunityToolkit.Mvvm for clean separation
-- **Shell Navigation** for page routing with parameter passing
-- **Dependency Injection** via MAUI's built-in DI container
-- **Microsoft.Maui.Controls.Maps** for Google Maps integration
-
-## Extending
-
-To add more restaurants, edit `Services/RestaurantService.cs` and add entries to the seed data list. Each restaurant needs:
-- Name, description, cuisine type
-- GPS coordinates (latitude/longitude)
-- Address, phone, website, menu URL
-- Food image URLs with captions
+- **React 19** with React Router
+- **Vite** for fast builds
+- **@react-google-maps/api** for Google Maps
+- **Swiper** for the image carousel
+- **Capacitor** for native app wrapping (optional)

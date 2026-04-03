@@ -1,0 +1,15 @@
+{
+  "appId": "com.mauieats.app",
+  "appName": "Maui Eats",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 2000,
+      "backgroundColor": "#1B5E20",
+      "showSpinner": false
+    }
+  }
+}

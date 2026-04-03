@@ -1,40 +1,7 @@
-## .NET
-bin/
-obj/
-*.user
-*.userosscache
-*.suo
-*.cache
-*.vs/
-.vscode/
-
-## NuGet
-*.nupkg
-**/[Pp]ackages/*
-!**/[Pp]ackages/build/
-*.nuget.props
-*.nuget.targets
-
-## Build results
-[Dd]ebug/
-[Rr]elease/
-x64/
-x86/
-
-## IDE
-.idea/
-*.sln.docstates
-
-## OS generated
+node_modules/
+dist/
+.env
+.env.local
 .DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
 Thumbs.db
-
-## MAUI specific
-*.ipa
-*.apk
-*.aab
+*.log
